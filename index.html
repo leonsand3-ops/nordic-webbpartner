@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nordic Webbpartner — Hemsidor för företag som vill synas professionellt</title>
+  <meta name="description" content="Nordic Webbpartner bygger moderna, professionella hemsidor för företag som vill få fler kunder, skapa förtroende och synas bättre online." />
+  <style>
+    :root {
+      --bg: #f5f7f4;
+      --surface: #ffffff;
+      --surface-2: #e9efe8;
+      --ink: #102217;
+      --muted: #4a5f52;
+      --line: rgba(16, 34, 23, 0.12);
+      --brand: #1a7a52;
+      --brand-deep: #0e5b3a;
+      --accent: #d7e7dc;
+      --warm: #ece7df;
+      --shadow: 0 24px 60px rgba(16, 34, 23, 0.10);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(215, 231, 220, 0.9), transparent 30%),
+        linear-gradient(180deg, #f9fbf8 0%, var(--bg) 50%, #eef3ed 100%);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.5;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(calc(100% - 32px), var(--max)); margin: 0 auto; }
+    .section { padding: 88px 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.76);
+      border: 1px solid rgba(16, 34, 23, 0.10);
+      color: var(--muted);
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 4px rgba(26, 122, 82, 0.14);
+    }
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 0.98;
+    }
+    h1 { font-size: clamp(3.2rem, 8vw, 6.7rem); }
+    h2 { font-size: clamp(2.25rem, 5vw, 4.3rem); }
+    h3 { font-size: 1.3rem; }
+    p { margin: 0; color: var(--muted); font-size: 1.04rem; }
+    .lead { font-size: clamp(1.05rem, 2vw, 1.35rem); max-width: 62ch; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(245, 247, 244, 0.82);
+      border-bottom: 1px solid rgba(16, 34, 23, 0.08);
+    }
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #ffffff, #dfe9e1);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 10px 22px rgba(16, 34, 23, 0.10);
+      padding: 10px;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(180deg, var(--brand), var(--brand-deep));
+      color: #fff;
+      box-shadow: 0 18px 30px rgba(14, 91, 58, 0.22);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.82);
+      border-color: rgba(16, 34, 23, 0.10);
+      color: var(--ink);
+    }
+
+    .hero {
+      padding: 46px 0 70px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 34px;
+      align-items: stretch;
+    }
+    .hero-copy {
+      padding: 34px 0 12px;
+    }
+    .hero-copy .eyebrow { margin-bottom: 18px; }
+    .hero-copy h1 { max-width: 12ch; }
+    .hero-copy p { margin-top: 24px; }
+    .hero-actions { margin-top: 30px; }
+    .hero-micro {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .hero-micro span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(16, 34, 23, 0.08);
+    }
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(180deg, #fdfefd, #edf3ee);
+      border: 1px solid rgba(16, 34, 23, 0.10);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      overflow: hidden;
+      min-height: 560px;
+    }
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .hero-card::before {
+      width: 220px;
+      height: 220px;
+      top: -90px;
+      right: -70px;
+      background: rgba(215, 231, 220, 0.90);
+    }
+    .hero-card::after {
+      width: 170px;
+      height: 170px;
+      bottom: -70px;
+      left: -45px;
+      background: rgba(236, 231, 223, 0.88);
+    }
+    .browser-ui {
+      position: relative;
+      z-index: 1;
+      border-radius: 26px;
+      background: #fbfcfb;
+      border: 1px solid rgba(16, 34, 23, 0.08);
+      overflow: hidden;
+      box-shadow: 0 18px 35px rgba(16, 34, 23, 0.10);
+    }
+    .browser-top {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(16, 34, 23, 0.08);
+      background: #f0f4f0;
+    }
+    .browser-top i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #c5d4c7;
+    }
+    .browser-body {
+      padding: 18px;
+      display: grid;
+      gap: 16px;
+    }
+    .mock-hero {
+      border-radius: 22px;
+      background: linear-gradient(160deg, #102217 0%, #1e4c39 85%);
+      color: #eef6ef;
+      padding: 22px;
+    }
+    .mock-hero small {
+      display: block;
+      margin-bottom: 10px;
+      color: rgba(238,246,239,0.72);
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+    }
+    .mock-hero strong {
+      display: block;
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      margin-bottom: 12px;
+    }
+    .mock-lines, .mock-bottom {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .mini-card, .result-card {
+      background: #fff;
+      border: 1px solid rgba(16,34,23,0.08);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .mini-card h4, .result-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      letter-spacing: -0.03em;
+    }
+    .mini-card p, .result-card p { font-size: 0.9rem; }
+    .mock-tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 26px;
+    }
+    .stat {
+      padding: 22px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.74);
+      border: 1px solid rgba(16, 34, 23, 0.08);
+    }
+    .stat strong {
+      display: block;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      letter-spacing: -0.06em;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .split-head {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+
+    .about-grid, .why-grid, .delivery-grid, .contact-grid, .footer-grid {
+      display: grid;
+      gap: 22px;
+    }
+    .about-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .delivery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contact-grid { grid-template-columns: 0.95fr 1.05fr; align-items: stretch; }
+    .footer-grid { grid-template-columns: 1fr auto; align-items: center; }
+
+    .panel {
+      background: rgba(255,255,255,0.74);
+      border: 1px solid rgba(16, 34, 23, 0.08);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 10px 28px rgba(16,34,23,0.05);
+    }
+    .panel.alt { background: linear-gradient(180deg, #f0f5f1, #ffffff); }
+    .panel.dark {
+      background: linear-gradient(160deg, #11251a, #163525);
+      color: #edf7f0;
+      border-color: rgba(255,255,255,0.06);
+    }
+    .panel.dark p, .panel.dark li, .panel.dark .kicker { color: rgba(237,247,240,0.78); }
+    .kicker {
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+    ul.clean {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+    ul.clean li {
+      position: relative;
+      padding-left: 22px;
+      color: var(--muted);
+    }
+    ul.clean li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.58em;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 4px rgba(26, 122, 82, 0.15);
+    }
+
+    .process {
+      display: grid;
+      gap: 16px;
+      counter-reset: step;
+    }
+    .process-item {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 20px;
+      align-items: start;
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.76);
+      border: 1px solid rgba(16, 34, 23, 0.08);
+    }
+    .process-item::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: linear-gradient(145deg, #fdfefd, #dfe8e2);
+      border: 1px solid rgba(16, 34, 23, 0.08);
+    }
+    .process-copy h3 { margin-bottom: 8px; }
+
+    .contact-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -70px -70px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(215, 231, 220, 0.75);
+    }
+    .contact-box {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 16px;
+    }
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(16,34,23,0.08);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .note {
+      margin-top: 14px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 30px 0 42px;
+      border-top: 1px solid rgba(16, 34, 23, 0.08);
+    }
+    .footer-brand { display: flex; align-items: center; gap: 14px; }
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .split-head,
+      .about-grid,
+      .contact-grid,
+      .why-grid,
+      .delivery-grid,
+      .footer-grid,
+      .stats,
+      .mock-lines,
+      .mock-bottom {
+        grid-template-columns: 1fr;
+      }
+      .nav-links a:not(.btn) { display: none; }
+      .hero-copy { padding-top: 8px; }
+      .hero-card { min-height: auto; }
+      .footer-meta { justify-content: flex-start; }
+    }
+
+    @media (max-width: 640px) {
+      .section { padding: 72px 0; }
+      .nav { min-height: 74px; }
+      .brand-title { font-size: 0.98rem; }
+      .brand-sub { font-size: 0.72rem; }
+      .hero { padding-top: 26px; }
+      .hero-copy h1 { max-width: 10.5ch; }
+      .hero-card { padding: 14px; border-radius: 28px; }
+      .browser-body, .panel, .process-item { padding: 18px; }
+      .process-item { grid-template-columns: 1fr; }
+      .process-item::before { margin-bottom: 4px; }
+      .btn, .contact-link { width: 100%; }
+      .btn-row { width: 100%; }
+      .btn-row .btn { justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Nordic Webbpartner">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img" aria-label="Nordic Webbpartner logotyp">
+            <defs>
+              <linearGradient id="nw-gradient" x1="8" x2="56" y1="8" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#1a7a52"></stop>
+                <stop offset="1" stop-color="#0e5b3a"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M14 48V16h6l12.8 16.3c2.3 2.9 4 5.3 5.7 8l.1-.1c-.4-3.3-.5-6.3-.5-10.2V16h5.6v32h-5.5L25.7 31.4c-2.2-2.8-4.3-5.6-6-8.4l-.2.1c.2 3.1.3 6.1.3 10.3V48z" fill="url(#nw-gradient)"></path>
+            <path d="M41.8 18.8 50 11l3.9 3.9-7.8 8.2 8 8.1-3.9 3.9-8-7.8-7.8 7.8-3.9-3.9 7.8-8.1-8-8.2L34.2 11z" fill="#8fbda7"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Nordic Webbpartner</span>
+          <span class="brand-sub">Webbdesign för företag</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Huvudmeny">
+        <a href="#om">Om oss</a>
+        <a href="#process">Process</a>
+        <a href="#leverans">Leverans</a>
+        <a class="btn btn-secondary" href="#kontakt">Kontakta oss</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Byggd för förtroende, synlighet och fler affärer</span>
+          <h1>En hemsida som får ditt företag att se lika seriöst ut som du faktiskt är.</h1>
+          <p class="lead">Nordic Webbpartner hjälper företag utan hemsida att ta plats online med en tydlig, professionell och mobilanpassad webbplats som skapar förtroende från första intrycket.</p>
+          <div class="hero-actions btn-row">
+            <a class="btn btn-primary" href="#kontakt">Boka första kontakt</a>
+            <a class="btn btn-secondary" href="#process">Se hur processen fungerar</a>
+          </div>
+          <div class="hero-micro" aria-label="Snabb sammanfattning">
+            <span>Professionell design</span>
+            <span>Lansering inom 72h</span>
+            <span>Byggd för mobil, surfplatta och dator</span>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-hidden="true">
+          <div class="browser-ui">
+            <div class="browser-top"><i></i><i></i><i></i></div>
+            <div class="browser-body">
+              <div class="mock-hero">
+                <small>Första intrycket online</small>
+                <strong>Ditt företag. Tydligt. Snyggt. Trovärdigt.</strong>
+                <p style="color: rgba(238,246,239,0.78);">En webbplats som gör det enkelt för nya kunder att förstå vad du erbjuder och varför de ska välja dig.</p>
+                <span class="mock-tag">Nordisk, ren och premium känsla</span>
+              </div>
+              <div class="mock-lines">
+                <div class="mini-card">
+                  <h4>Kontaktväg som konverterar</h4>
+                  <p>Tydlig CTA och enkel väg till förfrågan direkt från sidan.</p>
+                </div>
+                <div class="mini-card">
+                  <h4>Innehåll som bygger förtroende</h4>
+                  <p>Rätt struktur, rätt budskap och en form som känns genomarbetad.</p>
+                </div>
+              </div>
+              <div class="mock-bottom">
+                <div class="result-card">
+                  <h4>Mobilanpassad</h4>
+                  <p>Stark upplevelse även för besökare som hittar dig via mobilen.</p>
+                </div>
+                <div class="result-card">
+                  <h4>SEO-grund</h4>
+                  <p>Teknisk och innehållsmässig grund för att synas bättre i Google.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container stats">
+        <div class="stat">
+          <strong>72h</strong>
+          <p>Snabb lansering för företag som vill komma igång utan onödig väntan.</p>
+        </div>
+        <div class="stat">
+          <strong>1 tydlig riktning</strong>
+          <p>Designad för att göra ditt erbjudande lätt att förstå och lätt att välja.</p>
+        </div>
+        <div class="stat">
+          <strong>100% mobilfokus</strong>
+          <p>Din hemsida ska kännas självklar på liten skärm, inte bara på desktop.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="om">
+      <div class="container">
+        <div class="split-head">
+          <div>
+            <span class="eyebrow">Vad vi gör</span>
+            <h2>Vi bygger hemsidor som gör små och lokala företag mer trovärdiga online.</h2>
+          </div>
+          <p class="lead">För många företag är första kundmötet digitalt. Då räcker det inte med att finnas — det behöver också kännas seriöst, tydligt och professionellt. Nordic Webbpartner hjälper dig att ta det steget på ett enkelt och effektivt sätt.</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="panel alt">
+            <div class="kicker">Om oss</div>
+            <h3>En webbyrå med fokus på tydlighet, förtroende och resultat</h3>
+            <p style="margin-top: 12px;">Vi skapar hemsidor för företag som ännu inte har en, eller som behöver en sida som bättre speglar kvaliteten i det de faktiskt erbjuder. Målet är inte bara att sidan ska vara snygg — den ska göra jobbet.</p>
+            <ul class="clean">
+              <li>Tydlig struktur som snabbt förklarar vad företaget erbjuder</li>
+              <li>Design som inger förtroende från första sekunden</li>
+              <li>En modern digital närvaro som gör det lättare att bli vald</li>
+            </ul>
+          </article>
+
+          <article class="panel dark">
+            <div class="kicker">Varför det spelar roll</div>
+            <h3>När någon söker efter ditt företag ska det kännas tryggt att gå vidare.</h3>
+            <p style="margin-top: 12px;">En välgjord hemsida hjälper dig att ta kontroll över ditt första intryck. Den visar att du tar ditt företag på allvar, gör det enklare för nya kunder att förstå ditt erbjudande och ökar sannolikheten att de faktiskt hör av sig.</p>
+            <ul class="clean">
+              <li>Mer trovärdighet än enbart sociala medier eller ett telefonnummer</li>
+              <li>Bättre närvaro när kunder söker efter tjänster i ditt område</li>
+              <li>En plattform där du själv äger budskapet, känslan och kontaktytan</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split-head">
+          <div>
+            <span class="eyebrow">Varför en hemsida är viktig</span>
+            <h2>Din hemsida är ofta det som avgör om någon kontaktar dig eller går vidare.</h2>
+          </div>
+          <p class="lead">Den ska inte bara se bra ut. Den ska svara på frågor, skapa trygghet och göra det enkelt att ta nästa steg. Därför bygger vi med både känsla och funktion i fokus.</p>
+        </div>
+
+        <div class="why-grid">
+          <article class="panel">
+            <div class="kicker">01</div>
+            <h3>Du ser etablerad ut</h3>
+            <p style="margin-top: 12px;">En professionell hemsida gör att ditt företag uppfattas som mer seriöst, genomtänkt och pålitligt — särskilt för nya kunder som aldrig hört talas om dig tidigare.</p>
+          </article>
+          <article class="panel">
+            <div class="kicker">02</div>
+            <h3>Du blir lättare att hitta</h3>
+            <p style="margin-top: 12px;">När människor söker efter tjänster online behöver ditt företag kunna dyka upp med en tydlig närvaro och relevant information.</p>
+          </article>
+          <article class="panel">
+            <div class="kicker">03</div>
+            <h3>Du gör nästa steg enklare</h3>
+            <p style="margin-top: 12px;">När besökaren snabbt förstår vad du erbjuder och hur de kontaktar dig, ökar chansen att en visning faktiskt blir en förfrågan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="split-head">
+          <div>
+            <span class="eyebrow">Process</span>
+            <h2>En enkel process från första möte till lanserad hemsida.</h2>
+          </div>
+          <p class="lead">Vi håller processen rak, tydlig och effektiv. Du vet alltid vad som händer, vad som behövs från dig och när hemsidan är redo att gå live.</p>
+        </div>
+
+        <div class="process">
+          <article class="process-item">
+            <div class="process-copy">
+              <h3>Uppstartsmöte</h3>
+              <p>Vi går igenom dina önskemål, mål och innehåll för att lägga en tydlig riktning för hemsidan.</p>
+            </div>
+          </article>
+          <article class="process-item">
+            <div class="process-copy">
+              <h3>Design &amp; utveckling</h3>
+              <p>Vi skapar hemsidan anpassad efter ditt företag så att den speglar ditt varumärke och ditt erbjudande.</p>
+            </div>
+          </article>
+          <article class="process-item">
+            <div class="process-copy">
+              <h3>Granskning</h3>
+              <p>Du får se och godkänna hemsidan innan den lanseras, så att allt känns rätt innan publicering.</p>
+            </div>
+          </article>
+          <article class="process-item">
+            <div class="process-copy">
+              <h3>Lansering inom 72h</h3>
+              <p>Vi publicerar hemsidan inom 72 timmar och säkerställer att allt fungerar som det ska när sidan går live.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="leverans">
+      <div class="container">
+        <div class="split-head">
+          <div>
+            <span class="eyebrow">Vad som ingår</span>
+            <h2>En leverans som ger ditt företag en stark och användbar digital grund.</h2>
+          </div>
+          <p class="lead">Vi fokuserar på det som faktiskt gör skillnad för ett företag som vill se professionellt ut online och göra det lätt för kunder att ta kontakt.</p>
+        </div>
+
+        <div class="delivery-grid">
+          <article class="panel alt">
+            <div class="kicker">Leverans</div>
+            <h3>Skräddarsydd hemsida</h3>
+            <p style="margin-top: 12px;">Designad och byggd utifrån ditt företags behov, uttryck och varumärke så att sidan känns relevant, trovärdig och tydlig.</p>
+          </article>
+          <article class="panel alt">
+            <div class="kicker">Leverans</div>
+            <h3>Kontaktformulär</h3>
+            <p style="margin-top: 12px;">Ett enkelt formulär som gör det lätt för potentiella kunder att höra av sig utan friktion.</p>
+          </article>
+          <article class="panel alt">
+            <div class="kicker">Leverans</div>
+            <h3>SEO-grundoptimering</h3>
+            <p style="margin-top: 12px;">Teknisk och innehållsmässig grund för att hjälpa ditt företag att synas bättre när någon söker i Google.</p>
+          </article>
+          <article class="panel alt">
+            <div class="kicker">Leverans</div>
+            <h3>Mobilanpassning</h3>
+            <p style="margin-top: 12px;">Hemsidan ser bra ut och fungerar tydligt på mobil, surfplatta och dator — där dina kunder faktiskt besöker den.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kontakt">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">Kontakt</span>
+          <h2>Vill du ge ditt företag en hemsida som känns professionell från första klick?</h2>
+          <p class="lead" style="margin-top: 18px;">Hör av dig så tar vi ett första steg tillsammans. Om du vill få ett prisförslag går det bra att kontakta oss direkt via e-post.</p>
+        </div>
+        <article class="panel contact-card">
+          <div class="contact-box">
+            <div class="kicker">Kontaktuppgifter</div>
+            <a class="contact-link" href="mailto:nordicwebbpartner@gmail.com">nordicwebbpartner@gmail.com</a>
+            <p class="note">Skriv kort om ditt företag, vad du vill få hjälp med och hur du vill att hemsidan ska kännas — så tar vi det vidare därifrån.</p>
+            <div class="btn-row" style="margin-top: 6px;">
+              <a class="btn btn-primary" href="mailto:nordicwebbpartner@gmail.com?subject=Förfrågan%20om%20hemsida">Skicka förfrågan</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <path d="M14 48V16h6l12.8 16.3c2.3 2.9 4 5.3 5.7 8l.1-.1c-.4-3.3-.5-6.3-.5-10.2V16h5.6v32h-5.5L25.7 31.4c-2.2-2.8-4.3-5.6-6-8.4l-.2.1c.2 3.1.3 6.1.3 10.3V48z" fill="#1a7a52"></path>
+            <path d="M41.8 18.8 50 11l3.9 3.9-7.8 8.2 8 8.1-3.9 3.9-8-7.8-7.8 7.8-3.9-3.9 7.8-8.1-8-8.2L34.2 11z" fill="#8fbda7"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">Nordic Webbpartner</div>
+          <div class="brand-sub">Moderna hemsidor för företag</div>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>One-page site</span>
+        <span>Kontakt: nordicwebbpartner@gmail.com</span>
+        <span>Byggd för tydlighet, förtroende och resultat</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

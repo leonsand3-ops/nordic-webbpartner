@@ -1,0 +1,21 @@
+backend:
+  name: github
+  repo: leonsand3-ops/nordic-webbpartner
+  branch: main
+  base_url: https://leon-cms-oauth.leonsand3.workers.dev
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "content"
+    label: "Sidinnehåll"
+    files:
+      - label: "Hemsidan"
+        name: "content"
+        file: "content.json"
+        fields:
+          - { label: "Titel", name: "title", widget: "string" }
+          - { label: "Beskrivning", name: "description", widget: "text" }
+          - { label: "Hero-rubrik", name: "hero_headline", widget: "string" }
+          - { label: "Hero-underrubrik", name: "hero_subheadline", widget: "text" }
